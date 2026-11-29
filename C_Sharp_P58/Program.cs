@@ -16,8 +16,9 @@ namespace C_Sharp_P58         // Простори імен групують кл
             //new Intro.Arrays().Run();
             //new Intro.Strings().Run();
             //new HW28_11.Hw2().Run();
+            //new Basics.Classes().Task3();
             #endregion
-            new Basics.Classes().Task3();
+            new Intro.Exceptions().Run();
 
         }
     }
