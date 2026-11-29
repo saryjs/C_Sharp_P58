@@ -11,7 +11,9 @@ namespace C_Sharp_P58.Intro
             Console.WriteLine("Винятки, обробка виняткових ситуацій (Exception Handling)");
             try
             {
-                StringToInt();
+                Console.WriteLine("Enter line of text: ");
+                String? line = Console.ReadLine();
+                Console.WriteLine(StringToMultiply(line));
             }
             catch(ArgumentOutOfRangeException ex)
             {
@@ -97,10 +99,90 @@ namespace C_Sharp_P58.Intro
                     throw new FormatException($"Non-digit symbol '{ch}' (code {(int)ch}) detected");
                 }
                 res = (res * 10) + digit;
+                if(res > int.MaxValue)
+                {
+                    throw new OverflowException("Integer overflow");
+                }
             }
-            Console.WriteLine(res);
+            Console.WriteLine($"Converted to string: {res}");
 
         }
+
+        private void StringToBinary()
+        {
+            Console.WriteLine("Enter line of text: ");
+            String? line = Console.ReadLine();
+            if (line == null)
+            {
+                throw new NullReferenceException("Null got as ReadLine");
+            }
+            if (line.Length == 0)
+            {
+                throw new FormatException("Emptry string converstion");
+            }
+            long res = 0;
+            foreach (char ch in line)
+            {
+                int digit = (int)(ch - '0');
+                if (digit < 0 || digit > 1)
+                {
+                    throw new FormatException($"Digit not 0/1 '{ch}' (code {(int)ch}) detected");
+                }
+                res = (res * 2) + digit;
+                if (res > int.MaxValue)
+                {
+                    throw new OverflowException("Integer overflow");
+                }
+            }
+            Console.WriteLine($"Converted to string: {res}");
+
+        }
+
+        private long StringToMultiply(String? line)
+        {
+            long res;
+            try
+            {
+                String[] parts = line.Split("*");
+                foreach (String dig in parts) ;
+                {
+
+                }
+            }
+            //if (line == null)
+            //{
+            //    throw new NullReferenceException("Null got as ReadLine");
+            //}
+            //if (line.Length == 0)
+            //{
+            //    throw new FormatException("Emptry string converstion");
+            //}
+            //long res = 1;
+            //foreach (char ch in line)
+            //{
+            //    int digit = (int)(ch - '0');
+            //    if (digit == 42)
+            //    {
+
+            //    }
+            //    else if (digit >= 0 || digit <= 9)
+            //    {
+            //        res = res * digit;
+            //    }
+            //    else
+            //    {
+            //        throw new FormatException(
+            //            $"Digit not 0/1 '{ch}' (code {(int)ch}) detected");
+            //    }
+            //    if (res > int.MaxValue)
+            //    {
+            //        throw new OverflowException("Integer overflow");
+            //    }
+            //}
+            //return res;
+
+        }
+
 
     }
 }
