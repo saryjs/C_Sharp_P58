@@ -138,16 +138,18 @@ namespace C_Sharp_P58.Intro
 
         }
 
-        private long StringToMultiply(String? line)
+        private long StringToMultiply()
         {
+
             long res;
             try
             {
                 String[] parts = line.Split("*");
-                foreach (String dig in parts) ;
+                foreach (String dig in parts)
                 {
-
+                    res *= IntFromString(str);
                 }
+                Console.WriteLine();
             }
             //if (line == null)
             //{
