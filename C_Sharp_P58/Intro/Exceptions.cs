@@ -13,7 +13,7 @@ namespace C_Sharp_P58.Intro
             {
                 Console.WriteLine("Enter line of text: ");
                 String? line = Console.ReadLine();
-                Console.WriteLine(StringToMultiply(line));
+                Console.WriteLine(Factor(1,10));
             }
             catch(ArgumentOutOfRangeException ex)
             {
@@ -138,52 +138,52 @@ namespace C_Sharp_P58.Intro
 
         }
 
-        private long StringToMultiply()
-        {
+        //private long StringToMultiply()
+        //{
 
-            long res;
-            try
-            {
-                String[] parts = line.Split("*");
-                foreach (String dig in parts)
-                {
-                    res *= IntFromString(str);
-                }
-                Console.WriteLine();
-            }
-            //if (line == null)
-            //{
-            //    throw new NullReferenceException("Null got as ReadLine");
-            //}
-            //if (line.Length == 0)
-            //{
-            //    throw new FormatException("Emptry string converstion");
-            //}
-            //long res = 1;
-            //foreach (char ch in line)
-            //{
-            //    int digit = (int)(ch - '0');
-            //    if (digit == 42)
-            //    {
+        //    //long res;
+        //    //try
+        //    //{
+        //    //    String[] parts = line.Split("*");
+        //    //    foreach (String dig in parts)
+        //    //    {
+        //    //        res *= IntFromString(str);
+        //    //    }
+        //    //    Console.WriteLine();
+        //    //}
+        //    //if (line == null)
+        //    //{
+        //    //    throw new NullReferenceException("Null got as ReadLine");
+        //    //}
+        //    //if (line.Length == 0)
+        //    //{
+        //    //    throw new FormatException("Emptry string converstion");
+        //    //}
+        //    //long res = 1;
+        //    //foreach (char ch in line)
+        //    //{
+        //    //    int digit = (int)(ch - '0');
+        //    //    if (digit == 42)
+        //    //    {
 
-            //    }
-            //    else if (digit >= 0 || digit <= 9)
-            //    {
-            //        res = res * digit;
-            //    }
-            //    else
-            //    {
-            //        throw new FormatException(
-            //            $"Digit not 0/1 '{ch}' (code {(int)ch}) detected");
-            //    }
-            //    if (res > int.MaxValue)
-            //    {
-            //        throw new OverflowException("Integer overflow");
-            //    }
-            //}
-            //return res;
+        //    //    }
+        //    //    else if (digit >= 0 || digit <= 9)
+        //    //    {
+        //    //        res = res * digit;
+        //    //    }
+        //    //    else
+        //    //    {
+        //    //        throw new FormatException(
+        //    //            $"Digit not 0/1 '{ch}' (code {(int)ch}) detected");
+        //    //    }
+        //    //    if (res > int.MaxValue)
+        //    //    {
+        //    //        throw new OverflowException("Integer overflow");
+        //    //    }
+        //    //}
+        //    //return res;
 
-        }
+        //}
 
 
     }
