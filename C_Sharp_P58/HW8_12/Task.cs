@@ -8,7 +8,7 @@ namespace C_Sharp_P58.HW8_12
     {
         public void Run()
         {
-            Task3();
+            Task5();
         }
 
         private void Task1()
@@ -41,6 +41,37 @@ namespace C_Sharp_P58.HW8_12
             {
                 Console.Write($"{i} ");
             }
+        }
+        private void Task4()
+        {
+            WebSite site = new()
+            {
+                Name = "YouTube",
+                Path = "https://www.youtube.com",
+                Description = "Watch and upload videos",
+                IpAddress = "(totally real ip adress)"
+            };
+
+            site.PrintData();
+            site.SetName("Utub");
+            site.PrintData();
+            Console.WriteLine($"Path - {site.GetPath()}");
+        }
+        private void Task5()
+        {
+            Journal jrn = new()
+            {
+                Name = "Journal1",
+                Year = 2000,
+                Description = "Journal about journaling",
+                SupEmail = "journal@noreply.com",
+                SupPhone = "+1234"
+            };
+
+            jrn.PrintData();
+            jrn.SetName("Jrnl1");
+            jrn.PrintData();
+            Console.WriteLine($"Year - {jrn.GetYear()}");
         }
         private void DrawSquare(int size, String ch)
         {
@@ -94,6 +125,92 @@ namespace C_Sharp_P58.HW8_12
                 }
             }
             return arrRes;
+        }
+
+        public class WebSite
+        {
+            public String Name { get; set; } = "Name Default";
+            public String Path { get; set; } = "/path_default";
+            public String Description { get; set; } = "Site Default ";
+            public String IpAddress { get; set; } = "Ip Default ";
+
+            public void EnterData()
+            {
+                Console.WriteLine($"Name: ");
+                Name = Console.ReadLine();
+                Console.WriteLine($"Path: {Path}");
+                Path = Console.ReadLine();
+                Console.WriteLine($"Description: {Description}");
+                Description = Console.ReadLine();
+                Console.WriteLine($"Ip Address: {IpAddress}");
+                IpAddress = Console.ReadLine();
+            }
+            public void PrintData()
+            {
+                Console.WriteLine($"Name: {Name}");
+                Console.WriteLine($"Path: {Path}");
+                Console.WriteLine($"Description: {Description}");
+                Console.WriteLine($"Ip Address: {IpAddress}");
+            }
+
+            public String GetName() { return Name; }
+            public void SetName(String nm) { Name = nm; }
+
+            public String GetPath() { return Path; }
+            public void SetPath(String nm) { Path = nm; }
+
+            public String GetDescription() { return Description; }
+            public void SetDescription(String nm) { Description = nm; }
+
+            public String GetIpAddress() { return IpAddress; }
+            public void SetIpAddresse(String nm) { IpAddress = nm; }
+
+        }
+        public class Journal
+        {
+            public String Name { get; set; } = "Name Default";
+            public int Year { get; set; } = 1970;
+            public String Description { get; set; } = "Description";
+            public String SupEmail { get; set; } = "support@email.com";
+            public String SupPhone { get; set; } = "+1234566893463";
+
+            public void EnterData()
+            {
+                Console.WriteLine($"Name: ");
+                Name = Console.ReadLine();
+                Console.WriteLine($"Year: {Year}");
+                Year = Convert.ToInt32(Console.ReadLine());
+                Console.WriteLine($"Description: {Description}");
+                Description = Console.ReadLine();
+                Console.WriteLine($"Sup Email: {SupEmail}");
+                SupEmail = Console.ReadLine();
+                Console.WriteLine($"Sup Phone: {SupPhone}");
+                SupPhone = Console.ReadLine();
+            }
+            public void PrintData()
+            {
+                Console.WriteLine($"Name: {Name}");
+                Console.WriteLine($"Year: {Year}");
+                Console.WriteLine($"Description: {Description}");
+                Console.WriteLine($"Sup Email: {SupEmail}");
+                Console.WriteLine($"Sup Phone: {SupPhone}");
+            }
+
+            public String GetName() { return Name; }
+            public void SetName(String nm) { Name = nm; }
+
+            public int GetYear() { return Year; }
+            public void SetYear(int yr) { Year = yr; }
+
+            public String GetDescription() { return Description; }
+            public void SetDescription(String nm) { Description = nm; }
+
+            public String GetSupEmail() { return SupEmail; }
+            public void SetSupEmaile(String nm) { SupEmail = nm; }
+
+            public String GetSupPhone() { return SupPhone; }
+            public void SetSupPhone(String nm) { SupPhone = nm; }
+
         }
     }
 }

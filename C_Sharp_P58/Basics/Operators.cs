@@ -13,6 +13,16 @@ namespace C_Sharp_P58.Basics
             Fraction a = new(1, 3);
             Fraction b = new(1, 5);
             Console.WriteLine($"{a} + {b} = {a+b}");
+            Console.WriteLine($"{a} - {b} = {a-b}");
+            Fraction f0 = new();
+            if (f0)
+            {
+                Console.WriteLine($"{f0} is true");
+            }
+            else
+            {
+                Console.WriteLine($"{f0} is false");
+            }
         }
     }
 
@@ -38,6 +48,10 @@ namespace C_Sharp_P58.Basics
                 Numerator = f1.Numerator * f2.Denominator + f2.Numerator * f1.Denominator,
                 Denominator = f1.Denominator * f2.Denominator
         };
+        public static Fraction operator -(Fraction f1, Fraction f2) => new () { 
+                Numerator = f1.Numerator * f2.Denominator - f2.Numerator * f1.Denominator,
+                Denominator = f1.Denominator * f2.Denominator
+        };
         #region Constructors
         public Fraction()
         {
@@ -55,6 +69,28 @@ namespace C_Sharp_P58.Basics
             Denominator = d;
         }
         #endregion
+
+        public static bool operator true(Fraction f) => f.Numerator != 0;
+        public static bool operator false(Fraction f) => f.Numerator == 0;
+
+        public int this[int index]
+        {
+            get => index switch 
+            { 
+                0 => Numerator, 
+                1 => Denominator, 
+                _ => throw new IndexOutOfRangeException() 
+            };
+            set 
+            { 
+                switch(index)
+                {
+                    case 0: Numerator = value; break;
+                    case 1: Denominator = value; break;
+                    default: throw new IndexOutOfRangeException();
+                }
+            }
+        }
     }
 }
 
