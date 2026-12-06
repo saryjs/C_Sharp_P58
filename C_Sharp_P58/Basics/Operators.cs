@@ -23,6 +23,7 @@ namespace C_Sharp_P58.Basics
             {
                 Console.WriteLine($"{f0} is false");
             }
+            Console.WriteLine($"a = {a} : a[0] = {a[0]}, a[1] = {a[1]}");
         }
     }
 
