@@ -8,7 +8,7 @@ namespace C_Sharp_P58.HW8_12
     {
         public void Run()
         {
-            Task6();
+            Task7();
         }
 
         private void Task1()
@@ -88,6 +88,19 @@ namespace C_Sharp_P58.HW8_12
             shop.SetName("Tavriya");
             shop.PrintData();
             Console.WriteLine($"Address - {shop.GetAddress()}");
+        }
+        private void Task7()
+        {
+            Reservour reserv = new()
+            {
+                Volume = 100,
+                Material = "water"
+            };
+
+            reserv.PrintData();
+            reserv.SetVolume(0);
+            reserv.PrintData();
+            Console.WriteLine($"Fill - {reserv.GetFill()}");
         }
         private void DrawSquare(int size, String ch)
         {
@@ -279,7 +292,7 @@ namespace C_Sharp_P58.HW8_12
         {
             public int Volume { get; set; } = 0;
             public String Material { get; set; } = "Material Default";
-            public bool Fill { get; set; } = false;
+            public bool Fill => Volume > 0;
 
             public void EnterData()
             {
@@ -287,8 +300,6 @@ namespace C_Sharp_P58.HW8_12
                 Volume = Convert.ToInt32(Console.ReadLine());
                 Console.WriteLine($"Material: {Material}");
                 Material = Console.ReadLine();
-                if (Volume > 0) { Fill = true; }
-                else { Fill = false; }
             }
             public void PrintData()
             {
