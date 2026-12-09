@@ -8,7 +8,7 @@ namespace C_Sharp_P58.HW9_12
     {
         public void Run()
         {
-            Console.WriteLine(Task4());
+            Task5();
         }
         private void Task1()
         {
@@ -107,7 +107,7 @@ namespace C_Sharp_P58.HW9_12
             finally { }
         }
 
-        private void Task2() 
+        private void Task2()
         {
             Console.Write("Enter number as word: ");
             String? line = Console.ReadLine();
@@ -215,7 +215,7 @@ namespace C_Sharp_P58.HW9_12
             public String GetDateRecieved() { return dateRecieved; }
             public void SetDateRecieved(String i) { dateRecieved = i; }
         }
-        
+
         private bool Task4()
         {
             Console.WriteLine("Enter math: ");
@@ -226,7 +226,7 @@ namespace C_Sharp_P58.HW9_12
                 throw new NullReferenceException("Line is null");
             }
 
-            String[] operators = {"<=" , ">=", "<", ">", "==", "!="};
+            String[] operators = { "<=", ">=", "<", ">", "==", "!=" };
 
             String oper = "";
 
@@ -279,6 +279,49 @@ namespace C_Sharp_P58.HW9_12
                     break;
             }
         }
+
+        private void Task5()
+        {
+            BankAccount acc = new();
+            acc.PrintData();
+            Console.WriteLine("Deposit: ");
+            long i = Convert.ToInt32(Console.ReadLine());
+            acc.DepositBalance(i);
+            acc.PrintData();
+        }
+        public class BankAccount()
+        {
+            public long balance { get; set; } = 0;
+            public void EnterData()
+            {
+                Console.Write("Deposit money: ");
+                long x = Convert.ToInt32(Console.ReadLine());
+                if (x <= 0)
+                {
+                    throw new ArgumentOutOfRangeException("Tried to deposit nothing");
+                }
+                balance = x;
+            }
+
+            public void PrintData()
+            {
+                Console.WriteLine($"Balance: {balance}");
+            }
+
+            public long GetBalance() { return balance; }
+            public void WithdrawBalance(long i) 
+            { 
+                if (i > balance)
+                {
+                    throw new ArgumentOutOfRangeException("Withdrawing more than available");
+                }
+                balance -= i;
+            }
+            public void DepositBalance(long i) 
+            { 
+                balance += i;
+            }
+        }
     }
 }
 
@@ -308,4 +351,10 @@ namespace C_Sharp_P58.HW9_12
 У рядку можуть бути тільки цілі числа й оператори:
 <, >, <= , >=, ==, !=. 
 Для опрацювання помилок введення використовуйте механізм винятків.
+
+Створіть клас "Банківський акаунт".
+Реалізуйте методи для відкриття рахунку з певним балансом,
+внесення та зняття коштів.
+Додайте перевірку на нестачу коштів під час
+спроби зняття та викид винятків у разі некоректних операцій.
  */
