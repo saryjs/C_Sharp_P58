@@ -288,6 +288,10 @@ namespace C_Sharp_P58.HW9_12
             long i = Convert.ToInt32(Console.ReadLine());
             acc.DepositBalance(i);
             acc.PrintData();
+            Console.WriteLine("Withdraw: ");
+            long b = Convert.ToInt32(Console.ReadLine());
+            acc.WithdrawBalance(b);
+            acc.PrintData();
         }
         public class BankAccount()
         {
