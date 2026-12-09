@@ -8,7 +8,7 @@ namespace C_Sharp_P58.HW9_12
     {
         public void Run()
         {
-            Task4();
+            Console.WriteLine(Task4());
         }
         private void Task1()
         {
@@ -216,7 +216,7 @@ namespace C_Sharp_P58.HW9_12
             public void SetDateRecieved(String i) { dateRecieved = i; }
         }
         
-        private void Task4()
+        private bool Task4()
         {
             Console.WriteLine("Enter math: ");
             String? line = Console.ReadLine();
@@ -226,7 +226,7 @@ namespace C_Sharp_P58.HW9_12
                 throw new NullReferenceException("Line is null");
             }
 
-            String[] operators = {"<", ">", "<=" , ">=", "==", "!="};
+            String[] operators = {"<=" , ">=", "<", ">", "==", "!="};
 
             String oper = "";
 
@@ -234,11 +234,50 @@ namespace C_Sharp_P58.HW9_12
             {
                 if (line.Contains(i))
                 {
-
+                    oper = i;
+                    break;
                 }
             }
+            if (oper == "")
+            {
+                throw new FormatException("No operator");
+            }
 
-            String[] split = line.Split();
+            String[] split = line.Split(oper);
+
+            long L = long.Parse(split[0]);
+            long R = long.Parse(split[1]);
+
+            switch (oper)
+            {
+                case "<":
+                    if (L < R) return true;
+                    else return false;
+                    break;
+                case ">":
+                    if (L > R) return true;
+                    else return false;
+                    break;
+                case "<=":
+                    if (L <= R) return true;
+                    else return false;
+                    break;
+                case ">=":
+                    if (L >= R) return true;
+                    else return false;
+                    break;
+                case "==":
+                    if (L == R) return true;
+                    else return false;
+                    break;
+                case "!=":
+                    if (L != R) return true;
+                    else return false;
+                    break;
+                default:
+                    return false;
+                    break;
+            }
         }
     }
 }
