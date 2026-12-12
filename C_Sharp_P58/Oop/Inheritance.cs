@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -8,9 +8,157 @@ namespace C_Sharp_P58.Oop
     {
         public void Run()
         {
-            
+            Worker[] workers =
+            {
+                new Builder("Petrovych", 50000),
+                new Sailor("Palych", 100000),
+                new Builder("Sanych", 55000),
+                new Pilot("Name4", 155000)
+            };
+            foreach (var worker in workers)
+            {
+                Console.WriteLine(worker);
+            }
+
+            Console.WriteLine("<--------------------->");
+
+            Passport[] passports =
+            {
+                new Passport("Petrovych", "AB123456"),
+                new Passport("Palych", "CD654321", new DateOnly(1, 7, 12)),
+                new Passport("Sanych", "ED019283", new DateOnly(2000, 12, 31)),
+                new ForeignPassport("Name4", "AC123987",visas: ["visa1", "visa2"], new DateOnly(1999, 4, 21))
+            };
+            foreach(var passport in passports)
+            {
+                Console.WriteLine(passport);
+            }
+
+            Console.WriteLine("<--------------------->");
+
+            Animal[] animals =
+            {
+                new Tiger("Panthera tigris", ["Asia"]), 
+                new Crocodile("Crocodylidae", ["Africa", "Asia", "Australia", "America"]),
+                new Kangaroo("Macropodidae", ["Australia", "New Guinea"])
+            };
+            foreach(var anm in animals)
+            {
+                Console.WriteLine(anm);
+            }
         }
     }
+
+    class Worker
+    {
+        public String Name { get; set; } = null!;
+        public double Salary { get; set; }
+        public String Title { get; set; } = null!;
+
+        public Worker(String name, String title, double salary)
+        {
+            Name = name;
+            Title = title;
+            Salary = salary;
+        }
+
+        public override string ToString() => $"{Name}, the {Title}, salary - ₴{Salary}";
+    }
+    
+    class Builder : Worker
+    {
+        public Builder(String name, double salary) 
+            : base(name, "Builder", salary)
+        { }
+    }
+
+    class Sailor : Worker
+    {
+        public Sailor(String name, double salary)
+            : base(name, nameof(Sailor), salary)
+        { }
+    }
+
+
+    class Pilot : Worker
+    {
+        public Pilot(String name, double salary) 
+            : base(name, nameof(Pilot), salary)
+        { }
+    }
+
+
+    class Animal
+    {
+        public String Species { get; set; } = null!;
+        public String Type { get; set; } = null!;
+        public String[] Area { get; set; } = null!;
+
+        public Animal(String name, String title, String[]? area = null)
+        {
+            Species = name;
+            Type = title;
+            Area = area ?? [];
+        }
+
+        public override string ToString() => $"{Species}, is a {Type}, found in {String.Join(',', Area)}";
+    }
+    
+    class Tiger : Animal
+    {
+        public Tiger(String name, String[]? area = null) 
+            : base(name, nameof(Tiger), area)
+        { }
+    }
+
+    class Crocodile : Animal
+    {
+        public Crocodile(String name, String[]? area = null)
+            : base(name, nameof(Crocodile), area)
+        { }
+    }
+
+
+    class Kangaroo : Animal
+    {
+        public Kangaroo(String name, String[]? area = null) 
+            : base(name, nameof(Kangaroo), area)
+        { }
+    }
+
+
+
+    class Passport
+    {
+        public String Name { get; set; } = null!;
+        public String Number { get; set; } = null!;
+        public DateOnly DateRecieved { get; set; }
+    
+        public Passport(String name, String number, DateOnly? received = null)
+        {
+            Name = name;
+            Number = number;
+            DateRecieved = received ?? DateOnly.FromDateTime(DateTime.Today);
+        }
+
+        public override string ToString() => $"Passport of {Name}, Recieved on {DateRecieved}(number: {Number})";
+    }
+    class ForeignPassport : Passport
+    {
+        public String[] Visas { get; set; } = null!;
+
+        public ForeignPassport(String name, String number, String[]? visas = null, DateOnly? received = null)
+            : base(name, number, received)
+        {
+            Visas = visas ?? [];
+        }
+        public override string ToString() => $"{base.ToString()}, visas: {String.Join(',', Visas)}";
+    }
+
+
+
+
+
 
     internal class Product
     {
@@ -20,6 +168,10 @@ namespace C_Sharp_P58.Oop
         public Product(String name)
         {
             _name = name;
+        }
+        public override string ToString()
+        {
+            return Name;
         }
     }
 
@@ -36,9 +188,12 @@ namespace C_Sharp_P58.Oop
             //Name = name; // public field inherited
             this.Manufacturer = manufacturer;
         }
+        public override string ToString()
+        {
+            return Name + Manufacturer;
+        }
     }
 }
-
 /*
  * Об'єкт - поєдняння властивостей та поведінки
  * Властивості - поля
