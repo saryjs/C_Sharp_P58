@@ -8,26 +8,33 @@ namespace C_Sharp_P58.Oop
     {
         public void Run()
         {
-            IPublication[] publications = [
-                new Post(){Content="Hello12"},
-                new Post(){Content="Hello34"},
-                new Message(){Text="Hi1"},
-                new Post(){Content="Hello56"},
-                new Message(){Text="Hi2"},
-                new Message(){Text="Hi3"},
+            //IPublication[] publications = [
+            //    new Post(){Content="Hello12"},
+            //    new Post(){Content="Hello34"},
+            //    new Message(){Text="Hi1"},
+            //    new Post(){Content="Hello56"},
+            //    new Message(){Text="Hi2"},
+            //    new Message(){Text="Hi3"},
 
-            ];
+            //];
 
-            foreach (var publ in publications)
-            {
-                if (publ is IPrintable prn)
-                {
-                    prn.Print();
-                }
-            }
+            //foreach (var publ in publications)
+            //{
+            //    if (publ is IPrintable prn)
+            //    {
+            //        prn.Print();
+            //    }
+            //}
+
+
         }
     }
     
+   
+
+
+
+
     interface IPrintable
     {
         void Print();
