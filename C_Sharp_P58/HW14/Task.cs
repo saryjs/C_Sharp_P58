@@ -9,8 +9,74 @@ namespace C_Sharp_P58.HW14
     {
         public void Run()
         {
+            Task3_4();
+        }
+
+        public void Task1_2()
+        {
             Game play = new();
             play.Start();
+        }
+
+        public void Task3_4()
+        {
+            Console.Write("Enter text to encode: ");
+            String inp = Console.ReadLine();
+            Morse.Message msg = new();
+            String res = msg.ToMorse(inp);
+
+            Console.WriteLine(res);
+
+            Console.Write("Enter text to decode: ");
+            String inp2 = Console.ReadLine();
+            Morse.Message msg2 = new();
+            String res2 = msg2.ToText(inp2);
+
+            Console.WriteLine(res2);
+        }
+    }
+
+    namespace Morse
+    {
+        public class Message
+        {
+            public String Text { get => Text; set; }
+            public void SetText(String data) { Text = data; }
+
+            private char[] symb =
+            {
+                'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'
+            };
+
+            private String[] code =
+            {
+                ".-","-...", "-.-.", "-..",".", "..-.", "--.","....", "..",".---", "-.-",  ".-..", "--", "-.", "---", ".--.", "--.-", ".-.","...","-","..-",  "...-", ".--",  "-..-", "-.--", "--.."
+            };
+
+            public String ToMorse(String text)
+            {
+                StringBuilder sb = new();
+                String up = text.ToUpper();
+                foreach (char ch in up)
+                {
+                    int i = System.Array.IndexOf(symb, ch); // ? без систем не хочет
+                    sb.Append(code[i] + " ");
+                }
+
+                return sb.ToString();
+            }
+            public String ToText(String text)
+            {
+                StringBuilder sb = new();
+                String[] parts = text.Split(' ');
+                foreach (String ch in parts)
+                {
+                    int i = System.Array.IndexOf(code, ch); // ? без систем не хочет
+                    sb.Append(symb[i] + " ");
+                }
+
+                return sb.ToString();
+            }
         }
     }
 
@@ -133,24 +199,35 @@ namespace C_Sharp_P58.HW14
     {
         private Board brd = new();
         private Players.Player pl1 = new('X');
-        private Players.Player pl2 = new Players.Ai('O');
+        private Players.Player pl2;
         private Random rand = new();
 
         public void Start()
         {
+            Console.WriteLine("1. Vs ai");
+            Console.WriteLine("2. Vs player");
+            Console.Write("Selected: ");
+
+            String cho = Console.ReadLine();
+            if (cho == "1")
+            {
+                pl2 = new Players.Ai('O');
+            }
+            else if (cho == "2")
+            {
+                pl2 = new Players.Player('O');
+            }
+
             Players.Player curr = pl2;
             if (rand.Next(2) == 0)
             {
                 curr = pl1;
             }
 
-            brd.Show();
-            Console.WriteLine($"Moves: {curr.GetPiece()}");
-
             while (true)
             {
                 brd.Show();
-                Console.WriteLine($"Moves: {curr.GetPiece}");
+                Console.WriteLine($"Moves: {curr.GetPiece()}");
 
                 int pos = curr.Move(brd);
                 brd.PlaceCh(pos, curr.GetPiece());
