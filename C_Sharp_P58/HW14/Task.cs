@@ -11,7 +11,7 @@ namespace C_Sharp_P58.HW14
     {
         public void Run()
         {
-            Task5();
+            Task6();
         }
 
         public void Task1_2()
@@ -44,6 +44,73 @@ namespace C_Sharp_P58.HW14
 
             Console.WriteLine(newBook.ToString());
             Console.WriteLine(newMember.ToString());
+        }
+
+        public void Task6()
+        {
+            TODO.Task[] tasks =
+            {
+                new("TASK1", "DESC1", TODO.TaskStatus.NotStarted),
+                new("TASK2", "DESC2", TODO.TaskStatus.InProgress),
+                new("TASK3", "DESC3", TODO.TaskStatus.Completed),
+                new("TASK4", "DESC4", TODO.TaskStatus.Deferred)
+            };
+
+            Console.WriteLine("Tasks: ");
+            foreach (var task in tasks)
+            {
+                Console.WriteLine(task);
+            }
+
+            Console.WriteLine("Change task1 status to complete");
+            tasks[0].ChangeStatus(TODO.TaskStatus.Completed);
+            Console.WriteLine("Print by status");
+            foreach (var task in tasks)
+            {
+                task.PrintByStatus(TODO.TaskStatus.Completed);
+            }
+        }
+    }
+
+    namespace TODO
+    {
+        public enum TaskStatus
+        {
+            NotStarted,
+            InProgress,
+            Completed,
+            Deferred
+        }
+
+        public class Task
+        {
+            public String Title { get; set; }
+            public String Desc { get; set; }
+            public TaskStatus Status { get; set; }
+
+            public Task(String title, String desc, TaskStatus status)
+            {
+                Title = title;
+                Desc = desc;
+                Status = status;
+            }
+            public void ChangeStatus(TaskStatus status)
+            {
+                Status = status;
+            }
+
+            public void PrintByStatus(TaskStatus status)
+            {
+                if (Status == status)
+                {
+                    Console.WriteLine($"({Status}) '{Title}' - {Desc}");
+                }
+            }
+
+            public override string ToString()
+            {
+                return $"({Status}) '{Title}' - {Desc}";
+            }
         }
     }
 
