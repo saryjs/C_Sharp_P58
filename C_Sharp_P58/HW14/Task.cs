@@ -1,7 +1,9 @@
 ﻿using C_Sharp_P58.Oop;
 using System;
 using System.Collections.Generic;
+using System.Net.Sockets;
 using System.Text;
+using System.Xml.Linq;
 
 namespace C_Sharp_P58.HW14
 {
@@ -9,7 +11,7 @@ namespace C_Sharp_P58.HW14
     {
         public void Run()
         {
-            Task3_4();
+            Task5();
         }
 
         public void Task1_2()
@@ -34,7 +36,79 @@ namespace C_Sharp_P58.HW14
 
             Console.WriteLine(res2);
         }
+
+        public void Task5()
+        {
+            Library.Books newBook = new("Book1", "John", "Genre");
+            Library.Members newMember = new("Member1", "123.321");
+
+            Console.WriteLine(newBook.ToString());
+            Console.WriteLine(newMember.ToString());
+        }
     }
+
+    namespace Library
+    { 
+        public class Books
+        {
+            public String Name { get; set; }
+            public String Author { get ; set; }
+            public String Genre { get ; set; }
+
+            public void SetName(String txt) { Name = txt; }
+            public void SetAuthor(String txt) { Author = txt; }
+            public void SetGenre(String txt) { Genre = txt; }
+
+            public Books(String name, String auth, String gen)
+            {
+                Name = name;
+                Author = auth;
+                Genre = gen;
+            }
+
+            public override string ToString()
+            {
+                return $"'{Name}' Written by {Author} ({Genre})";
+            }
+        }
+        public class Members
+        {
+            public String Name { get ; set; }
+            public String Ticket { get ; set; }
+
+            public void SetName(String txt) { Name = txt; }
+            public void SetTicket(String txt) { Ticket = txt; }
+
+            public Members(String name, String ticket)
+            {
+                Name = name;
+                Ticket = ticket;
+            }
+            public override string ToString()
+            {
+                return $"{Name}, Ticket: {Ticket}";
+            }
+        }
+        public class Operations
+        {
+            public String TakenName { get ; set; }
+            public String DateToReturn { get ; set; }
+
+            public void SetTakenName(String txt) { TakenName = txt; }
+            public void SetDateToReturn(String txt) { DateToReturn = txt; }
+
+            public Operations(String name, String date)
+            {
+                TakenName = name;
+                DateToReturn = date;
+            }
+            public override string ToString()
+            {
+                return $"{TakenName}, Return by: {DateToReturn}";
+            }
+        }
+    }
+
 
     namespace Morse
     {
