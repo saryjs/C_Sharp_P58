@@ -12,7 +12,7 @@ namespace C_Sharp_P58.HW18
     {
         public void Run()
         {
-            Task5();
+            Task6();
         }
 
         public void Task1()
@@ -90,6 +90,71 @@ namespace C_Sharp_P58.HW18
             fracMult.Simple(fracMult);
             Console.WriteLine(fracMult);
         }
+        public void Task6()
+        {
+            Product book = new("book1", 120, 10);
+            Console.WriteLine(book);
+            book += 240;
+            Console.WriteLine("Add 240");
+            Console.WriteLine(book);
+            book -= 440;
+            Console.WriteLine("Remove 440");
+            Console.WriteLine(book);
+            Product book2 = new("book2", 150, 20);
+            Product book3 = new("book3", 70, 10);
+            if(book == book2)
+            {
+                Console.WriteLine("book1 == book2");
+            }
+            else
+            {
+                Console.WriteLine("book1 != book2");
+            }
+            if(book == book3)
+            {
+                Console.WriteLine("book1 == book3");
+            }
+            else
+            {
+                Console.WriteLine("book1 != book3");
+            }
+        }
+    }
+
+    internal class Product
+    {
+        public String Name { get; set; }
+        public long Amount { get; set; }
+        public long Price { get; set; }
+
+        public Product(String name, long amount, long price)
+        {
+            Name = name;
+            Amount = amount;
+            Price = price;
+        }
+
+        public override string ToString()
+        {
+            return $"{Name} = {Price}uah ({Amount} in stock)";
+        }
+
+        public static Product operator +(Product p1, long am)
+        {
+            p1.Amount += am;
+            return p1;
+        }
+        public static Product operator -(Product p1, long am)
+        {
+            if ((p1.Amount -= am) < 0) p1.Amount = 0;
+            return p1;
+        }
+
+        public static bool operator ==(Product p1, Product p2) => p1.Price == p2.Price;
+        public static bool operator !=(Product p1, Product p2) => p1.Price == p2.Price;
+        public static bool operator <(Product p1, Product p2) => p1.Price < p2.Price;
+        public static bool operator >(Product p1, Product p2) => p1.Price > p2.Price;
+
     }
     internal class Fraction
     {
