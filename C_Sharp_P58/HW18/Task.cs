@@ -11,7 +11,7 @@ namespace C_Sharp_P58.HW18
     {
         public void Run()
         {
-            Task2();
+            Task3();
         }
 
         public void Task1()
@@ -57,8 +57,56 @@ namespace C_Sharp_P58.HW18
                 Console.WriteLine($"{shop.Square} = {shop2.Square} ");
             }
         }
+
+        public void Task3() 
+        {
+            BooksToRead book = new(["Book1", "Book2"]);
+            Console.WriteLine(book);
+            book += "Book3";
+            Console.WriteLine(book);
+            book -= "Book4";
+            book -= "Book1";
+            Console.WriteLine(book);
+        }
+
+        public void Task4()
+        {
+
+        }
     }
 
+    internal class TemperatureArray
+    {
+        public int[] Temperature { get; set; } = [];
+
+        public TemperatureArray(int[] temps)
+        {
+            Temperature = temps;
+        }
+        public override string ToString()
+        {
+            String[] arr = { };
+            for (int i = 0; i < Temperature.Length; i++)
+            {
+                arr[i] = $"{i}. {Temperature[i]}";
+            }
+            return (String.Join(", ", arr));
+        }
+
+        public void TempAvg()
+        {
+            Console.WriteLine($"Average: {Temperature.Average()}");
+        }
+
+        public int this[int index]
+        {
+            get => Temperature[index];
+            set
+            {
+                Temperature[index] = value;
+            }
+        }
+    }
     internal class BooksToRead
     {
         public String[] Books { get; set; } = [];
@@ -77,6 +125,11 @@ namespace C_Sharp_P58.HW18
             Books = [.. Books[.. pos], .. Books[(pos + 1) ..]];
         }
 
+        public override string ToString()
+        {
+            return $"{String.Join(", ", Books)}";
+        }
+
         public static BooksToRead operator +(BooksToRead arr, String book)
         {
             return new ([.. arr.Books, book]);
@@ -89,7 +142,7 @@ namespace C_Sharp_P58.HW18
             }
             else
             {
-                Console.WriteLine("Book not found");
+                Console.WriteLine($"Book ({book}) not found");
                 return arr;
             }
         }
