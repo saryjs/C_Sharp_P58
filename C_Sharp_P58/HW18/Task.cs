@@ -11,7 +11,7 @@ namespace C_Sharp_P58.HW18
     {
         public void Run()
         {
-            Task3();
+            Task4();
         }
 
         public void Task1()
@@ -71,7 +71,11 @@ namespace C_Sharp_P58.HW18
 
         public void Task4()
         {
-
+            TemperatureArray temp = new([9, 10, 9, 8, 7, 7, 7]);
+            Console.WriteLine(temp);
+            temp[3] = 100;
+            Console.WriteLine(temp);
+            temp.TempAvg();
         }
     }
 
@@ -85,12 +89,7 @@ namespace C_Sharp_P58.HW18
         }
         public override string ToString()
         {
-            String[] arr = { };
-            for (int i = 0; i < Temperature.Length; i++)
-            {
-                arr[i] = $"{i}. {Temperature[i]}";
-            }
-            return (String.Join(", ", arr));
+            return $"{String.Join(", ", Temperature)}";
         }
 
         public void TempAvg()
