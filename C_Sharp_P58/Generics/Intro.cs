@@ -33,6 +33,19 @@ namespace C_Sharp_P58.Generics
             {
                 Console.WriteLine("--- END ---");
             }
+            Console.WriteLine("Queue: ");
+            Queue<int> queue = new();
+            queue.Enqueue(10);
+            queue.Enqueue(20);
+            queue.Enqueue(30);
+            try
+            {
+                while(true) Console.WriteLine(queue.Dequeue());
+            }
+            catch
+            {
+                Console.WriteLine("--- END ---");
+            }
         }
 
         // варіадичні функції\методи або "варіадики" (vardiadic) -
