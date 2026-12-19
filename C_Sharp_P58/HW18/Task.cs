@@ -2,6 +2,7 @@
 using C_Sharp_P58.Oop;
 using System;
 using System.Collections.Generic;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 using static C_Sharp_P58.HW8_12.Task;
 
@@ -11,7 +12,7 @@ namespace C_Sharp_P58.HW18
     {
         public void Run()
         {
-            Task4();
+            Task5();
         }
 
         public void Task1()
@@ -77,8 +78,126 @@ namespace C_Sharp_P58.HW18
             Console.WriteLine(temp);
             temp.TempAvg();
         }
-    }
 
+        public void Task5()
+        {
+            Fraction frac1 = new(5, 10);
+            Fraction frac2 = new(10, 20);
+
+            Fraction fracMult = frac1 * frac2;
+
+            Console.WriteLine(fracMult);
+            fracMult.Simple(fracMult);
+            Console.WriteLine(fracMult);
+        }
+    }
+    internal class Fraction
+    {
+        public int Numerator { get; set; }
+        private int _denominator = 1;
+        #region Denominator
+        public int Denominator
+        {
+            get => _denominator;
+            set
+            {
+                if (value == 0)
+                {
+                    throw new DivideByZeroException("Denominator set to zero");
+                }
+                _denominator = value;
+            }
+        }
+        #endregion Denominator
+        public override string ToString() => $"({Numerator}/{Denominator})";
+
+        public static Fraction operator +(Fraction f1, Fraction f2) => new()
+        {
+            Numerator = f1.Numerator * f2.Denominator + f2.Numerator * f1.Denominator,
+            Denominator = f1.Denominator * f2.Denominator
+        };
+        public static Fraction operator -(Fraction f1, Fraction f2) => new()
+        {
+            Numerator = f1.Numerator * f2.Denominator - f2.Numerator * f1.Denominator,
+            Denominator = f1.Denominator * f2.Denominator
+        };
+        public static Fraction operator *(Fraction f1, Fraction f2) => new()
+        {
+            Numerator = f1.Numerator * f2.Numerator,
+            Denominator = f1.Denominator * f2.Denominator
+        };
+        public static Fraction operator /(Fraction f1, Fraction f2) => new()
+        {
+            Numerator = f1.Numerator * f2.Denominator,
+            Denominator = f1.Denominator * f2.Numerator
+        };
+
+        public static bool operator ==(Fraction f1, Fraction f2)
+        {
+            return f1.Numerator * f2.Denominator == f2.Numerator * f1.Denominator;
+        }
+        public static bool operator !=(Fraction f1, Fraction f2)
+        {
+            return f1.Numerator * f2.Denominator != f2.Numerator * f1.Denominator;
+        }
+
+        public void Simple(Fraction f1)
+        {
+            int GCD = 0;
+            int a = Numerator;
+            int b = Denominator;
+            while (b != 0)
+            {
+                int temp = b;
+                b = a % b;
+                a = temp;
+            }
+            GCD = a;
+
+            Numerator /= GCD;
+            Denominator /= GCD;
+        }
+
+        #region Constructors
+        public Fraction()
+        {
+            Numerator = 0;
+            Denominator = 1;
+        }
+        public Fraction(int n)
+        {
+            Numerator = n;
+            Denominator = 1;
+        }
+        public Fraction(int n, int d)
+        {
+            Numerator = n;
+            Denominator = d;
+        }
+        #endregion
+
+        public static bool operator true(Fraction f) => f.Numerator != 0;
+        public static bool operator false(Fraction f) => f.Numerator == 0;
+
+        public int this[int index]
+        {
+            get => index switch
+            {
+                0 => Numerator,
+                1 => Denominator,
+                _ => throw new IndexOutOfRangeException()
+            };
+            set
+            {
+                switch (index)
+                {
+                    case 0: Numerator = value; break;
+                    case 1: Denominator = value; break;
+                    default: throw new IndexOutOfRangeException();
+                }
+            }
+        }
+    }
     internal class TemperatureArray
     {
         public int[] Temperature { get; set; } = [];
