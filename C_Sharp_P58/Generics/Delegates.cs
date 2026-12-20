@@ -21,9 +21,13 @@ namespace C_Sharp_P58.Generics
             Execute(PrintHello, () => Console.WriteLine("Anonymous method"));
 
             Console.WriteLine("=-_-=-_-=-_-=-_-=| Strategy |=-_-=-_-=-_-=-_-=");
-            var (bestIndex, res) = BestStrategy([1, 2, 3, 4, 5], [
-                MeanArithmetic,
-                MeanHarmonic,
+            var (bestIndex, res) = BestStrategy(
+                [1, 2, 3, 4, 5, 3, 2, 1], 
+                [
+                    MeanArithmetic,
+                    MeanHarmonic,
+                    (data) => data.Sum(),
+
                 ]);
 
             Console.WriteLine("Index of best strategy: " + bestIndex + " result: " + res);
