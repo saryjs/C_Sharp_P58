@@ -9,7 +9,7 @@ namespace C_Sharp_P58.HW23_12
     {
         public void Run()
         {
-            Task4();
+            Task5();
         }
 
         public void Task1()
@@ -54,6 +54,12 @@ namespace C_Sharp_P58.HW23_12
             radio.TurnOn();
             radio.TurnOff();
             radio.SetChannel(123);
+        }
+
+        public void Task5()
+        {
+            Login user = new("admin123", "admin@gmail.com");
+            user.Validate();
         }
     }
 
@@ -197,5 +203,41 @@ namespace C_Sharp_P58.HW23_12
         public void TurnOn() { Status = true; Console.WriteLine("Radio on"); }
         public void TurnOff() { Status = false; Console.WriteLine("Radio off"); }
         public void SetChannel(int channel) { Freq = channel; Console.WriteLine("Radio frequency set"); }
+    }
+
+
+    interface IValidator
+    {
+        void Validate();
+    }
+
+    class Login
+    {
+        public String Password { get; set; }
+        public String Email { get; set; }
+
+        public Login(String pass, String em)
+        {
+            Password = pass;
+            Email = em;
+        }
+
+        public void Validate()
+        {
+            Console.Write("Enter email: ");
+            String email = Console.ReadLine();
+            Console.Write("Enter password: ");
+            String passw = Console.ReadLine();
+
+            if (Email == email)
+            {
+                if (Password == passw)
+                {
+                    Console.WriteLine("All correct");
+                }
+                else Console.WriteLine("Wrong password");
+            }
+            else Console.WriteLine("Wrong email");
+        }
     }
 }
